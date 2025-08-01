@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garagem Inteligente Unificada</title>
+    <link rel="stylesheet" href="style.css">
+
+<!-- ADICIONE ESTA LINHA PARA O ÍCONE DA ABA -->
+    <link rel="icon" type="image/png" href="images/gear-icon.png"> 
+    
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <header>
+        <h1>Garagem Inteligente e Manutenção</h1>
+        <p class="subtitle">Gerencie sua frota, controle seus veículos e agende serviços em um só lugar.</p>
+    </header>
+
+    <main class="container">
+        <!-- Coluna da Esquerda: Navegação e Gerenciamento -->
+        <aside class="coluna-navegacao">
+            <div class="painel">
+                <h2>Adicionar Veículo</h2>
+                <div class="botoes-verticais" id="painel-selecao">
+                    <button data-tipo="carro">Adicionar Carro Comum</button>
+                    <button data-tipo="esportivo">Adicionar Carro Esportivo</button>
+                    <button data-tipo="caminhao">Adicionar Caminhão</button>
+                </div>
+            </div>
+            <div class="painel">
+                <h2>Veículos na Garagem</h2>
+                <div id="lista-veiculos" class="lista-veiculos-navegacao">
+                    <!-- Veículos carregados aparecerão aqui -->
+                </div>
+            </div>
+            <div class="painel" id="painel-agendamentos">
+                <h2>Lembretes</h2>
+                <div id="lista-agendamentos">
+                    <!-- Agendamentos futuros aparecerão aqui -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Coluna da Direita: Interação e Detalhes -->
+        <section class="coluna-principal">
+            <!-- Painel de Interação do Veículo -->
+            <div class="painel hidden" id="painel-interacao">
+                <h2 id="veiculoSelecionado"></h2>
+                <div class="feedback-visual">
+                    <img id="imagemVeiculo" src="" alt="Imagem do veículo selecionado">
+                    <div class="velocimetro-container">
+                        <div id="velocimetro-barra"></div>
+                    </div>
+                </div>
+                <div id="informacoesVeiculo" class="info-display"></div>
+                <h3>Controles do Veículo</h3>
+                <div class="botoes" id="controles-acoes">
+                    <button data-acao="ligar">Ligar</button>
+                    <button data-acao="desligar">Desligar</button>
+                    <button data-acao="acelerar">Acelerar</button>
+                    <button data-acao="frear">Frear</button>
+                    <button data-acao="buzinar">Buzinar</button>
+                    <button data-acao="ativarTurbo" id="btnTurbo" class="botao-especial hidden">Ativar Turbo</button>
+                    <button data-acao="manutencao" class="botao-manutencao">Gerenciar Manutenção</button>
+                    <button data-acao="remover" class="botao-remover">Remover Veículo</button>
+                </div>
+                <div class="botoes-carregar hidden" id="controlesCaminhao">
+                    <input type="number" id="inputCarga" placeholder="Peso em kg">
+                    <button data-acao="carregar" class="botao-especial">Carregar</button>
+                </div>
+            </div>
+            <!-- Placeholder quando nenhum veículo está selecionado -->
+            <div class="painel" id="painel-placeholder">
+                <h2>Bem-vindo!</h2>
+                <p>Adicione um veículo ou selecione um da sua garagem para começar a interagir.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE MANUTENÇÃO -->
+    <div id="modal-manutencao" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <h2 id="modal-titulo">Manutenção do Veículo</h2>
+            <div class="modal-body">
+                <div class="coluna-historico">
+                    <h3>Histórico de Manutenção</h3>
+                    <ul id="historico-lista"></ul>
+                </div>
+                <div class="coluna-agendamento">
+                    <h3>Agendar / Registrar Novo Serviço</h3>
+                    <form id="form-manutencao">
+                        <label for="manutencao-data">Data:</label>
+                        <input type="date" id="manutencao-data" required>
+                        <label for="manutencao-tipo">Tipo de Serviço:</label>
+                        <input type="text" id="manutencao-tipo" placeholder="Ex: Troca de óleo" required>
+                        <label for="manutencao-custo">Custo (R$):</label>
+                        <input type="number" id="manutencao-custo" step="0.01" min="0" required>
+                        <label for="manutencao-descricao">Descrição (Opcional):</label>
+                        <textarea id="manutencao-descricao" rows="3" placeholder="Detalhes do serviço..."></textarea>
+                        <button type="submit">Adicionar Registro</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ELEMENTOS DE ÁUDIO -->
+    <audio id="audioLigar" src="https://github.com/GabrielTepe/sounds-aulas/raw/main/ligar.mp3" preload="auto"></audio>
+    <audio id="audioDesligar" src="https://github.com/GabrielTepe/sounds-aulas/raw/main/desligar.mp3" preload="auto"></audio>
+    <audio id="audioAcelerar" src="https://github.com/GabrielTepe/sounds-aulas/raw/main/acelerar.mp3" preload="auto"></audio>
+    <audio id="audioFrear" src="https://github.com/GabrielTepe/sounds-aulas/raw/main/frear.mp3" preload="auto"></audio>
+    <audio id="audioBuzina" src="https://github.com/GabrielTepe/sounds-aulas/raw/main/buzina.mp3" preload="auto"></audio>
+
+    <!-- SCRIPT PRINCIPAL COMO MÓDULO -->
+    <script type="module" src="js/classes/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* --- GERAL E LAYOUT --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+h1 {
+    color: #0d47a1;
+    margin-bottom: 5px;
+}
+.subtitle {
+    color: #555;
+    margin-top: 0;
+}
+.container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.coluna-navegacao {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.coluna-principal {
+    flex: 3;
+}
+/* --- PAINÉIS --- */
+.painel {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+.painel.hidden { display: none; }
+.painel h2 {
+    color: #1976d2;
+    margin-top: 0;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+#painel-placeholder {
+    text-align: center;
+    padding: 50px;
+}
+#painel-placeholder p {
+    font-size: 1.2em;
+    color: #777;
+}
+/* --- LISTA DE VEÍCULOS NA NAVEGAÇÃO --- */
+.lista-veiculos-navegacao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.veiculo-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.veiculo-card:hover {
+    transform: translateX(5px);
+    background-color: #f8f9fa;
+}
+.veiculo-card img {
+    max-width: 60px;
+    height: 40px;
+    object-fit: contain;
+}
+.veiculo-card.selecionado {
+    border-left: 5px solid #0d47a1;
+    background-color: #e3f2fd;
+    font-weight: bold;
+}
+/* --- PAINEL DE INTERAÇÃO --- */
+.feedback-visual {
+    text-align: center;
+    margin: 20px 0;
+}
+#imagemVeiculo {
+    max-height: 180px;
+    width: auto;
+    margin-bottom: 25px;
+    transition: transform 0.2s ease-in-out;
+}
+.velocimetro-container {
+    width: 100%;
+    height: 25px;
+    background-color: #e0e0e0;
+    border-radius: 15px;
+    border: 1px solid #bdbdbd;
+    overflow: hidden;
+}
+#velocimetro-barra {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #ffeb3b, #f44336);
+    border-radius: 15px;
+    transition: width 0.5s ease-out;
+}
+.info-display {
+    background-color: #e3f2fd;
+    border-left: 5px solid #1976d2;
+    padding: 15px;
+    margin: 20px 0;
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    border-radius: 5px;
+}
+/* --- BOTÕES --- */
+.botoes, .botoes-carregar, .botoes-verticais {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.botoes-verticais {
+    flex-direction: column;
+}
+button {
+    padding: 12px 18px;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    background-color: #1976d2;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    width: 100%; /* Para botões verticais */
+    box-sizing: border-box;
+}
+.botoes button { width: auto; } /* Restaura largura automática para botões horizontais */
+button:hover { background-color: #1565c0; }
+button:active { transform: scale(0.98); }
+.botao-especial { background-color: #2e7d32; }
+.botao-especial:hover { background-color: #1b5e20; }
+.botao-especial.hidden { display: none; }
+.botao-manutencao { background-color: #ff8f00; }
+.botao-manutencao:hover { background-color: #e65100; }
+.botao-remover { background-color: #d32f2f; }
+.botao-remover:hover { background-color: #b71c1c; }
+input[type="number"] {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+/* --- MODAL E AGENDAMENTOS --- */
+.modal { position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+.modal.hidden { display: none; }
+.modal-content { background-color: #fefefe; margin: auto; padding: 25px; border: 1px solid #888; width: 80%; max-width: 800px; border-radius: 10px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.close-button { color: #aaa; float: right; font-size: 28px; font-weight: bold; position: absolute; top: 10px; right: 20px; }
+.close-button:hover, .close-button:focus { color: black; text-decoration: none; cursor: pointer; }
+.modal-body { display: flex; gap: 30px; margin-top: 20px; }
+.coluna-historico, .coluna-agendamento { flex: 1; }
+#form-manutencao { display: flex; flex-direction: column; gap: 15px; }
+#form-manutencao label { font-weight: bold; }
+#form-manutencao input, #form-manutencao textarea { width: 100%; }
+#form-manutencao button { margin-top: 10px; background-color: #2e7d32; width: auto; }
+#historico-lista { list-style-type: none; padding: 0; max-height: 300px; overflow-y: auto; }
+#historico-lista li { background-color: #f1f1f1; padding: 10px; border-radius: 5px; margin-bottom: 8px; border-left: 4px solid #ff8f00; }
+#lista-agendamentos .agendamento-item { background-color: #fff3e0; border-left: 4px solid #ff9800; padding: 12px; margin-bottom: 10px; border-radius: 4px; font-size: 0.9em; }
